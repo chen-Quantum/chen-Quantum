@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="265" viewBox="0 0 1200 265" role="img" aria-labelledby="title desc">
+  <title id="title">Adaptive measurement, graph cuts and symmetry</title>
+  <desc id="desc">Three conceptual diagrams. A path through a binary tree selects a sequence of checks. A curve partitions a graph with line widths proportional to edge weights. Quarter turns of a shape and its mirror image give the eight elements of its orbit under the symmetries of a square.</desc>
+  <rect width="1200" height="265" rx="14" fill="#0d1b2b"/>
+  <g fill="none" stroke="#253d53">
+    <path stroke-dasharray="1 7" stroke-width="2" stroke-linecap="round" d="M28 108H1172"/>
+    <path d="M400 28V188 M800 28V188"/>
+  </g>
+  <g fill="none" stroke="#85a4c2" stroke-width="1.4">
+    <path d="M394 108h12M400 102v12M794 108h12M800 102v12"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M77 108C125 108 123 66 171 66" stroke="#79e0cf" stroke-width="3.5"/>
+    <path d="M77 108C125 108 123 150 171 150" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M171 66C219 66 213 45 261 45" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M171 66C219 66 213 87 261 87" stroke="#79e0cf" stroke-width="3.5"/>
+    <path d="M171 150C219 150 213 129 261 129" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M171 150C219 150 213 171 261 171" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M261 45C309 45 292 34.5 340 34.5" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M261 45C309 45 292 55.5 340 55.5" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M261 87C309 87 292 76.5 340 76.5" stroke="#79e0cf" stroke-width="3.5"/>
+    <path d="M261 87C309 87 292 97.5 340 97.5" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M261 129C309 129 292 118.5 340 118.5" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M261 129C309 129 292 139.5 340 139.5" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M261 171C309 171 292 160.5 340 160.5" stroke="#537b9a" stroke-width="1.8"/>
+    <path d="M261 171C309 171 292 181.5 340 181.5" stroke="#537b9a" stroke-width="1.8"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+    <circle cx="77" cy="108" r="16" fill="#79e0cf" stroke="#79e0cf" stroke-width="1.6"/>
+    <text x="77" y="113.5" fill="#0d1b2b">A</text>
+    <circle cx="171" cy="66" r="16" fill="#79e0cf" stroke="#79e0cf" stroke-width="1.6"/>
+    <text x="171" y="71.5" fill="#0d1b2b">B</text>
+    <circle cx="171" cy="150" r="16" fill="#122c45" stroke="#93c9ff" stroke-width="1.6"/>
+    <text x="171" y="155.5" fill="#e3f0f8">C</text>
+    <circle cx="261" cy="45" r="16" fill="#122c45" stroke="#93c9ff" stroke-width="1.6"/>
+    <text x="261" y="50.5" fill="#e3f0f8">C</text>
+    <circle cx="261" cy="87" r="16" fill="#79e0cf" stroke="#79e0cf" stroke-width="1.6"/>
+    <text x="261" y="92.5" fill="#0d1b2b">D</text>
+    <circle cx="261" cy="129" r="16" fill="#122c45" stroke="#93c9ff" stroke-width="1.6"/>
+    <text x="261" y="134.5" fill="#e3f0f8">B</text>
+    <circle cx="261" cy="171" r="16" fill="#122c45" stroke="#93c9ff" stroke-width="1.6"/>
+    <text x="261" y="176.5" fill="#e3f0f8">D</text>
+    <circle cx="340" cy="34.5" r="4" fill="#93c9ff" stroke="none" stroke-width="0"/>
+    <circle cx="340" cy="55.5" r="4" fill="#93c9ff" stroke="none" stroke-width="0"/>
+    <circle cx="340" cy="76.5" r="10" fill="#0d1b2b" stroke="#79e0cf" stroke-width="1.5"/>
+    <circle cx="340" cy="76.5" r="5.5" fill="#79e0cf" stroke="none" stroke-width="0"/>
+    <circle cx="340" cy="97.5" r="4" fill="#93c9ff" stroke="none" stroke-width="0"/>
+    <circle cx="340" cy="118.5" r="4" fill="#93c9ff" stroke="none" stroke-width="0"/>
+    <circle cx="340" cy="139.5" r="4" fill="#93c9ff" stroke="none" stroke-width="0"/>
+    <circle cx="340" cy="160.5" r="4" fill="#93c9ff" stroke="none" stroke-width="0"/>
+    <circle cx="340" cy="181.5" r="4" fill="#93c9ff" stroke="none" stroke-width="0"/>
+    <path d="M104 72h11M109.5 66.5v11M104 144h11" stroke="#85a4c2" stroke-width="1.8"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M470 107L531 49" stroke="#356a87" stroke-width="3.4"/>
+    <path d="M470 107L523 161" stroke="#356a87" stroke-width="5.1"/>
+    <path d="M470 107L568 108" stroke="#356a87" stroke-width="1.7"/>
+    <path d="M531 49L568 108" stroke="#356a87" stroke-width="3.4"/>
+    <path d="M523 161L568 108" stroke="#356a87" stroke-width="3.4"/>
+    <path d="M531 49L601 35" stroke="#e3f0f8" stroke-width="3.4"/>
+    <path d="M531 49L640 106" stroke="#e3f0f8" stroke-width="1.7"/>
+    <path d="M523 161L601 180" stroke="#356a87" stroke-width="1.7"/>
+    <path d="M568 108L601 35" stroke="#e3f0f8" stroke-width="5.1"/>
+    <path d="M568 108L640 106" stroke="#e3f0f8" stroke-width="3.4"/>
+    <path d="M568 108L601 180" stroke="#356a87" stroke-width="1.7"/>
+    <path d="M568 108L676 54" stroke="#e3f0f8" stroke-width="1.7"/>
+    <path d="M601 35L676 54" stroke="#8c675c" stroke-width="3.4"/>
+    <path d="M601 35L640 106" stroke="#8c675c" stroke-width="1.7"/>
+    <path d="M601 180L640 106" stroke="#e3f0f8" stroke-width="5.1"/>
+    <path d="M601 180L684 155" stroke="#e3f0f8" stroke-width="1.7"/>
+    <path d="M640 106L676 54" stroke="#8c675c" stroke-width="1.7"/>
+    <path d="M640 106L684 155" stroke="#8c675c" stroke-width="3.4"/>
+    <path d="M640 106L730 96" stroke="#8c675c" stroke-width="1.7"/>
+    <path d="M676 54L730 96" stroke="#8c675c" stroke-width="5.1"/>
+    <path d="M684 155L730 96" stroke="#8c675c" stroke-width="3.4"/>
+    <path d="M564 26C562 83 640 113 639 190" stroke="#79e0cf" stroke-width="2" stroke-dasharray="5 6"/>
+    <circle cx="470" cy="107" r="10" fill="#93c9ff" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="531" cy="49" r="10" fill="#93c9ff" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="523" cy="161" r="10" fill="#93c9ff" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="568" cy="108" r="10" fill="#93c9ff" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="601" cy="35" r="10" fill="#ffb787" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="601" cy="180" r="10" fill="#93c9ff" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="640" cy="106" r="10" fill="#ffb787" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="676" cy="54" r="10" fill="#ffb787" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="684" cy="155" r="10" fill="#ffb787" stroke="#0d1b2b" stroke-width="3"/>
+    <circle cx="730" cy="96" r="10" fill="#ffb787" stroke="#0d1b2b" stroke-width="3"/>
+  </g>
+  <g transform="translate(892 72)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(0) scale(1 1)">
+      <path fill="#93c9ff" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g transform="translate(964 72)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(90) scale(1 1)">
+      <path fill="#93c9ff" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g transform="translate(1036 72)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(180) scale(1 1)">
+      <path fill="#93c9ff" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g transform="translate(1108 72)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(270) scale(1 1)">
+      <path fill="#93c9ff" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g transform="translate(892 144)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(0) scale(-1 1)">
+      <path fill="#79e0cf" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g transform="translate(964 144)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(90) scale(-1 1)">
+      <path fill="#79e0cf" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g transform="translate(1036 144)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(180) scale(-1 1)">
+      <path fill="#79e0cf" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g transform="translate(1108 144)">
+    <rect x="-29" y="-29" width="58" height="58" rx="5" fill="#12283d" stroke="#35516d" stroke-width="1.2"/>
+    <g transform="rotate(270) scale(-1 1)">
+      <path fill="#79e0cf" d="M-19 -19H19V-11H-11V-4H4V4H-11V19H-19Z"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffb787"/>
+    </g>
+  </g>
+  <g fill="#e3f0f8" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="500" text-anchor="middle">
+    <text x="200" y="232">Adaptive readout</text>
+    <text x="600" y="232">Weighted graph cut</text>
+    <text x="1000" y="232">Orbit under D₄</text>
+  </g>
+</svg>
