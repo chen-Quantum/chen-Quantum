@@ -1,10 +1,9 @@
 """Offline regressions for the public preview links."""
-import json
 import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from check_profile import API, GITHUB, PROTOCOL, SITE, check
+from check_profile import GITHUB, SITE, check
 
 README = Path("README.md").read_text(encoding="utf-8")
 
@@ -12,9 +11,9 @@ README = Path("README.md").read_text(encoding="utf-8")
 def response(url):
     if url.startswith(SITE):
         return '<main id="lab"></main><aside id="lora"></aside><video id="film"></video>'
-    if "/contents/" in url:
-        return json.dumps({"type": "file", "html_url": GITHUB + PROTOCOL})
-    return json.dumps({"private": False, "full_name": "chen-Quantum/" + url.removeprefix(API)})
+    name = url.removeprefix(GITHUB).split("/")[0]
+    return ('<meta name="octolytics-dimension-repository_public" content="true">'
+            f'<meta name="octolytics-dimension-repository_nwo" content="chen-Quantum/{name}">')
 
 
 class ProfileTest(unittest.TestCase):
@@ -40,12 +39,21 @@ class ProfileTest(unittest.TestCase):
 
     def test_visibility_change(self):
         def hidden(url):
-            if url == API + "crisp-memory-demo":
-                return json.dumps({"private": True})
+            if url == GITHUB + "crisp-memory-demo":
+                return response(url).replace('content="true"', 'content="false"')
             return response(url)
 
         with self.assertRaisesRegex(ValueError, "public repository"):
             check(README, hidden)
+
+    def test_wrong_github_page(self):
+        def wrong(url):
+            if url == GITHUB + "shuffle-scope-demo":
+                return response(GITHUB + "second-cut-demo")
+            return response(url)
+
+        with self.assertRaisesRegex(ValueError, "public repository"):
+            check(README, wrong)
 
     def test_unlisted_repo_is_never_requested(self):
         get = Mock()

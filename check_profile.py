@@ -1,5 +1,4 @@
 """Check the profile as a signed-out reader. Run from the repository root."""
-import json
 import time
 from collections import defaultdict
 from html.parser import HTMLParser
@@ -12,7 +11,6 @@ from markdown_it import MarkdownIt
 
 SITE = "https://chengadi.science/"
 GITHUB = "https://github.com/chen-Quantum/"
-API = "https://api.github.com/repos/chen-Quantum/"
 # Each entry describes one public preview and the sections linked from it.
 DEMOS = {
     "shuffle-scope": ("shuffle-scope-demo", {"lab", "lora", "film"}),
@@ -28,11 +26,14 @@ class Links(HTMLParser):
         super().__init__()
         self.targets = []
         self.ids = []
+        self.meta = {}
         self.feed(html)
         self.close()
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == "meta" and "name" in values:
+            self.meta[values["name"]] = values.get("content")
         if "id" in values:
             self.ids.append(values["id"])
         if tag in ("a", "img"):
@@ -48,7 +49,7 @@ def fetch(url):
                 return response.read().decode("utf-8")
         except (URLError, TimeoutError) as error:
             if attempt == 2 or (isinstance(error, HTTPError) and error.code < 500):
-                raise
+                raise ValueError(f"Could not load {url}: {error}") from error
             time.sleep(2 ** attempt)
 
 
@@ -67,6 +68,7 @@ def check(readme, get=fetch):
         elif target.startswith(GITHUB):
             name = target.removeprefix(GITHUB)
             if name == PROTOCOL:
+                repos.add("qegk-vision")
                 continue
             if name not in approved:
                 raise ValueError("Unlisted GitHub destination in the profile")
@@ -86,14 +88,15 @@ def check(readme, get=fetch):
             if ids.count(fragment) != 1:
                 raise ValueError(f"Missing or duplicate section at {page}#{fragment}")
 
-    for repo in sorted(repos):
-        info = json.loads(get(API + repo))
-        if info["private"] is not False or info["full_name"] != "chen-Quantum/" + repo:
-            raise ValueError(f"Expected a public repository for {repo}")
+    # Check the actual GitHub pages without a token or a shared API quota.
+    targets = {GITHUB + repo: repo for repo in repos}
     if GITHUB + PROTOCOL in links:
-        doc = json.loads(get(API + "qegk-vision/contents/docs/controlled.md?ref=main"))
-        if doc["type"] != "file" or doc["html_url"] != GITHUB + PROTOCOL:
-            raise ValueError("Missing QEGK protocol")
+        targets[GITHUB + PROTOCOL] = "qegk-vision"
+    for url, repo in sorted(targets.items()):
+        meta = Links(get(url)).meta
+        if (meta.get("octolytics-dimension-repository_public") != "true"
+                or meta.get("octolytics-dimension-repository_nwo") != "chen-Quantum/" + repo):
+            raise ValueError(f"Expected a public repository for {url}")
 
     print(f"Checked {len(set(links))} targets across {len(pages)} pages and {len(repos)} repositories")
 
